@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>11/29（日）｜青埔領航 · 每日房市簡報</title>
+<meta name="description" content="青埔領航不動產每日彙整的房市、青埔在地、航空城與租賃新聞。">
+<meta property="og:title" content="11/29（日）｜青埔領航 · 每日房市簡報">
+<meta property="og:description" content="今日房市重點一次看">
+<meta property="og:type" content="article">
+<style>
+  :root { --brand: #173765; --bg: #f5f6f8; --card: #fff; --text: #1b1f24; --muted: #6b7280; --line: #e6e8ec; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #14171c; --card: #1c2027; --text: #e8eaed; --muted: #9aa1ab; --line: #2c313a; }
+  }
+  /* 字級一律用 rem，縮放時由 html 的 font-size 一次帶動全部（見底部字級切換）。
+     預設 19px＝「中」，比一般網頁大一級：主管年紀大，不能預期他們會自己去按放大。
+     嫌大的人按「小」(16px) 就回到一般大小，選擇記在 localStorage。 */
+  html { font-size: 19px; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", sans-serif;
+    line-height: 1.75; }
+  .wrap { max-width: 680px; margin: 0 auto; padding: 0 0 48px; }
+  header { background: var(--brand); color: #fff; padding: 28px 20px 24px; }
+  header .kicker { font-size: .75rem; letter-spacing: .18em; opacity: .75; }
+  header h1 { margin: 6px 0 0; font-size: 1.625rem; }
+  main { background: var(--card); padding: 8px 20px 24px; }
+  .sec { padding: 18px 0 4px; border-bottom: 1px solid var(--line); }
+  .sec:last-of-type { border-bottom: none; }
+  .sec h2 { font-size: 1rem; color: var(--brand); margin: 0 0 10px; letter-spacing: .04em; }
+  @media (prefers-color-scheme: dark) { .sec h2 { color: #8fb0e0; } }
+  .items { list-style: none; margin: 0; padding: 0; }
+  .item { display: flex; gap: 10px; padding: 10px 0; scroll-margin-top: 12px; }
+  .item:target { background: rgba(23,55,101,.08); border-radius: 8px; }
+  .num { flex: 0 0 1.5rem; height: 1.5rem; border-radius: 6px; background: var(--bg);
+    color: var(--muted); font-size: .8125rem; display: grid; place-items: center; margin-top: 4px; }
+  .title { color: inherit; text-decoration: none; font-weight: 600; font-size: 1.0625rem; }
+  .title:hover { text-decoration: underline; }
+  .detail, .note { margin: 6px 0 0; font-size: .9375rem; color: var(--muted); }
+  .note::before { content: "💡 "; }
+  .view { margin: 20px 0 0; padding: 16px 18px; border-left: 4px solid var(--brand);
+    background: rgba(23,55,101,.05); border-radius: 0 10px 10px 0; }
+  @media (prefers-color-scheme: dark) { .view { background: rgba(143,176,224,.08); } }
+  .view h2 { font-size: 1rem; margin: 0 0 8px; color: var(--brand); }
+  @media (prefers-color-scheme: dark) { .view h2 { color: #8fb0e0; } }
+  .view p { margin: 0; font-size: 1rem; }
+  .share { position: sticky; bottom: 0; background: var(--card); border-top: 1px solid var(--line);
+    padding: 12px 20px calc(12px + env(safe-area-inset-bottom)); display: flex; gap: 10px;
+    align-items: center; flex-wrap: wrap; }
+  .share button { flex: 1; border: 1px solid var(--line); background: var(--bg); color: var(--text);
+    border-radius: 10px; padding: 12px 8px; font-size: 15px; font-weight: 600; cursor: pointer;
+    font-family: inherit; }
+  .share button.primary { background: var(--brand); color: #fff; border-color: var(--brand); }
+  .share button:active { opacity: .8; }
+  /* 字級切換自己不跟著縮放（用 px），否則選「小」之後按鈕會小到點不到 */
+  /* flex-basis:100% 自己佔滿一列；不能用 width:100%，在 flex 容器裡會連同 gap 一起
+     把整頁撐寬，害內文右側被切掉（2026-08-07 截圖驗出） */
+  .fs { display: flex; align-items: center; gap: 6px; flex: 1 0 100%; min-width: 0; }
+  .fs .lbl { font-size: 14px; color: var(--muted); flex: 0 0 auto; }
+  .fs button { flex: 1 1 0; min-width: 0; font-size: 15px; padding: 10px 6px; }
+  .fs button[aria-pressed="true"] { background: var(--brand); color: #fff; border-color: var(--brand); }
+  .fs button:nth-of-type(2) { font-size: 17px; }
+  .fs button:nth-of-type(3) { font-size: 20px; }
+  footer { padding: 20px; font-size: .8125rem; color: var(--muted); text-align: center; }
+  footer a { color: inherit; }
+</style>
+<script>
+/* 先套用記住的字級再畫面，避免載入後字體跳一下 */
+(function () {
+  try {
+    var px = parseFloat(localStorage.getItem('qp-fs'));
+    if (px >= 14 && px <= 24) document.documentElement.style.fontSize = px + 'px';
+  } catch (e) {}
+})();
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">QINGPU DAILY BRIEF</div>
+    <h1>11/29（日）　早安簡報</h1>
+  </header>
+  <main>
+    
+      <section class="sec">
+        <h2><span aria-hidden="true">🏠</span> 房市焦點</h2>
+        <ul class="items">
+        <li class="item" id="headlines-1">
+          <span class="num">1</span>
+          <div class="body">
+            <a class="title" href="https://news.google.com/rss/articles/CBMiiAFBVV95cUxPRDVrcmFzdHFtTmNiUzJMN252R256SXBXQVc0TlM4VEY1M1ZldFp5djROcm4wb3JOWUVDMkZZamVpQ2NhREs1QlNINHBENmRsRFF0NTV2MFVQNlB1dW5QaV9qa0ViUFRrVnExdGVVM180bWFKWjExbEw0OHYtcldCSmd4NFlkR3FK?oc=5" target="_blank" rel="noopener noreferrer">一銀預估 2027 年房貸成長 4-5%，六都 10 月交易年增 3.4%，授信限制仍是關鍵。</a>
+            
+            <p class="note">明年房貸可能回溫，但銀行授信政策持續緊縮，客戶貸款能力受限。</p>
+          </div>
+        </li>
+        <li class="item" id="headlines-2">
+          <span class="num">2</span>
+          <div class="body">
+            <a class="title" href="https://news.google.com/rss/articles/CBMihwRBVV95cUxNRzRmdkRsSGJTZ2M4OFMzaHM4cHJCVmkyQlFvQWg5WG9MSHhnRWVlU1BaR1RhRTRJTnZibVA5OGRMSVNwU3UIOVFZV0dyM1lYS2VXaXJmU1dWVHdlcmxwNTNqLV9LdUVlS1FNejc5ajUxVGJsMGx5SWZlc0M0RzFxUm01NmhnWjdSVUJGcnJUN3B2WHVkVXV1akpEcnVDS3VtcFJ4WWluLWhBU0ZmT1RWRXZreEZLbkVZbHBaVWFjQWhkNHNhU0pWT2g0eC1HOXM3eFk4MEkzMGtFNjVKZ2M4dndXaWlyV084WHludWNxYlVRSXVCTkU2Slduc1JHdHFnVnAtdlVIZTZoZExpX2J0a2hsbUJwVWxiY2JVejlscDdYak9DN0xCUm1pRFJ4NjNBWUUzU0xrRk1YZGVXRHFJR1I0ZVg4bW91ZDhhSXlIVjZyZjNCMnFSbDRtUGlSXzVGUDhIM3NPMEo1RnFrVFVoeUdYby1NdEpfRmFCV2NGaEFLX014d0ZwR2dfV2JUS0w2Rmhub1ZhejV2Q2VxTUwzT01KbzdOVFBzaXg5QjEwbVNXamFHZ3RSNlhpNGU3NzlBVUZIN283V1pxVW10d2dJZncxT3kwTGtkNW1DencyNDlkNjBHQ2l4bFFsWk43UzBsVUJaWThMcW1RRHBPbnFzT0Z5QUFMMlk?oc=5" target="_blank" rel="noopener noreferrer">一銀法說表示聯準會 12 月、2027 年 3 月各升息 1 碼機率逾 99%，台灣央行則按兵不動。</a>
+            
+            <p class="note">美國持續升息推升全球利率，台灣房貸利率跟進壓力增。</p>
+          </div>
+        </li>
+        <li class="item" id="headlines-3">
+          <span class="num">3</span>
+          <div class="body">
+            <a class="title" href="https://news.google.com/rss/articles/CBMiT0FVX3lxTE92TjhtdTV3LVNLM0JxMUs3aGF1eWFKOFVmeTZ5Z2lLYklDRlhBTmxoX19PVm8zR2hEWmY2eWJXQktSbWtYUktWRkkweHQ4STQ?oc=5" target="_blank" rel="noopener noreferrer">冰島待售新公寓年增 85%，建商急喊卡，高利率成房市殺手。</a>
+            
+            <p class="note">高利率環境下購屋需求崩落，冰島案例預示台灣可能風險。</p>
+          </div>
+        </li></ul>
+      </section>
+      <section class="sec">
+        <h2><span aria-hidden="true">📍</span> 青埔在地</h2>
+        <ul class="items">
+        <li class="item" id="local-1">
+          <span class="num">1</span>
+          <div class="body">
+            <a class="title" href="https://news.google.com/rss/articles/CBMiekFVX3lxTE1WMlVWTDBpWmZEbWNkSGI4bU9YVHNoVUxtSHNaWXBlOFRaLXZTM29FaE8xeTA3aFBpWURnZ19kSEpvTkNXUkIyTUcydmdWMVg3UEp4SGRzeFNMN3FJYllCeWRJN1oxaEl0SkZodkZzcU03T2RzaWROaGt3?oc=5" target="_blank" rel="noopener noreferrer">機場捷運通車滿 10 年，青埔 A18 站 10 年漲幅 138.9%，沿線 9 站漲幅逾 5 成。</a>
+            
+            <p class="note">機捷效應仍強，青埔作為最大受益區，漲勢遠超其他站點。</p>
+          </div>
+        </li>
+        <li class="item" id="local-2">
+          <span class="num">2</span>
+          <div class="body">
+            <a class="title" href="https://news.google.com/rss/articles/CBMi8gNBVV95cUxPaWdrTWo5R3FpRm9GYXdYd01TQmZuR3lOZFVhbWQtTERaeDNQWFFMaUEyNk9xNmNEcnlFUzB3S2l3VGdVY1lIS3BWNjFCQ1pjbXdCSllQQ0V1WUtKM3YzYmRQcV84ZFFzTkpaU0FPU3pMWlp5UGhoVzE4bjdUa3ZFNEx0bjA4TzByaFBTbmRPQnNRczM0YURWX0JEb0x6RDF3MmJ0bWgxLU01OUtTclRTSWhReF9IYmlkTVNGRUlvdk5JeXQzSmJCbHdjdDNiazJZaTNYT0FpazhqbFpWLVM2a2preldoTVNvNHptRVptbW9OZThIc05MMW0xb0UyVEZrVWZqakpEWm4xYXpjTmlxZHVhNVh4MEM3dTBzMVdWZC1BdGR0dmxQdG5BVGU4Rk1YaG1Xbl9yN1FtTWt0VHBlRWxkYnlTbDYtSmo3TUVoc24tM25ydTBEVzcxcmV2VmtwM040M3FWSF9hdUVBNVZPVzdiVTFNSk1RaE5QSmx1LVp0N3paVzQ5YktWWlo4LXpoTGJQLUcwWVJFR3lkVEU1azdSdHB4MHJlZjhyc1BNcjVHUEhTdDJsU1BjMUZ2Uy1kTTdKMElXanFzZ1AzTE9tZ1pMcFFpblhDYVpiMFNjZTFRX0ZhaWh1VlhpU1hwY3BMcVE?oc=5" target="_blank" rel="noopener noreferrer">大江購物中心 1+2 期逾 6 萬坪樓地板面積興建，為青埔、大園、航空城帶來商業活水。</a>
+            
+            <p class="note">大型商業設施進駐，帶動周邊房市買氣與生活機能升級。</p>
+          </div>
+        </li></ul>
+      </section>
+      <section class="sec">
+        <h2><span aria-hidden="true">✈️</span> 航空城</h2>
+        <ul class="items">
+        <li class="item" id="aero-1">
+          <span class="num">1</span>
+          <div class="body">
+            <a class="title" href="https://news.google.com/rss/articles/CBMiZEFVX3lxTE5xNmUySHhBeE9NOXRnRGF1Sll0amJWTk1iY2lRM1RUMFdoVndmUEY5eUFXRWxMME1xcjFVbHNyZ2JOQTBOcFV4QmNOdVVsam1wYXVwMmJzSVNBb3lGTjladXhNYXU?oc=5" target="_blank" rel="noopener noreferrer">航空三雄積極搶攻國際轉機市場，不只賺台灣人的錢，國際轉接客成新引擎。</a>
+            
+            <p class="note">航空業旺季預期，間接支撐桃園航空城房市買氣。</p>
+          </div>
+        </li>
+        <li class="item" id="aero-2">
+          <span class="num">2</span>
+          <div class="body">
+            <a class="title" href="https://news.google.com/rss/articles/CBMiZEFVX3lxTE1ILTV2bFZadlVOai1KODdobGVvVXRWZ3Itdkl5aGxZV1VXRG1CaW5sdzBmdVh4Q1lIWU85VEVGOWc0T0YzdUxVTThrcFlxemZYUVBRTzlXZUxqU2tESEkyVnVCdXo?oc=5" target="_blank" rel="noopener noreferrer">桃機第三航廈內部曝光，行李轉盤長度為一二航總和，交長：目標明年 11 月試營運。</a>
+            
+            <p class="note">新航廈即將營運，航空城周邊房市預期升溫。</p>
+          </div>
+        </li>
+        <li class="item" id="aero-3">
+          <span class="num">3</span>
+          <div class="body">
+            <a class="title" href="https://news.google.com/rss/articles/CBMieEFVX3lxTE5HSnJvV2ZpOUhpak12Q3FOdTQxMmhHYXVjdEljZThKN1dTVXpuS0R3cDZGUDF1QU1pVHJXYzUtRGVSXzZyTWJiNk9xTXZyMlFxTnFxLTdWWjBuZmMtSTBxZExEcE41ektmMkZuNDNGT3hxR2lTTDBpbw?oc=5" target="_blank" rel="noopener noreferrer">遠雄自貿港區第二階段啟用，桃園航空城開發邁入新階段。</a>
+            
+            <p class="note">自貿港區擴建吸引產業進駐，帶動周邊房市投資需求。</p>
+          </div>
+        </li></ul>
+      </section>
+      <section class="sec">
+        <h2><span aria-hidden="true">🔑</span> 租賃・包租代管</h2>
+        <ul class="items">
+        <li class="item" id="rental-1">
+          <span class="num">1</span>
+          <div class="body">
+            <a class="title" href="https://news.google.com/rss/articles/CBMiSkFVX3lxTE1RS3d0WEFVVUdRaEZqbW96ZmRmUWo3RHpzUWZXbS1sRExzeTVoQ2hETHFoM2xqNUQ1d0QxbzRhTnJtR2tmOTFTc1Bn0gFPQVVfeXFMT1prZkFxUktHVVFJaUwzaVZQcHU3ekNDOWdJc2lWZXhrZkZjTTd5ekVuR3NMbXVZYWZZaTk0MXhBeU1JRmNIMGxLNzAzZ1k3QQ?oc=5" target="_blank" rel="noopener noreferrer">內政部計畫依物價檢討租金補貼額度，補貼金額或將調整。</a>
+            
+            <p class="note">租金補貼調整可能影響租屋客租屋意願與房東收租預期。</p>
+          </div>
+        </li>
+        <li class="item" id="rental-2">
+          <span class="num">2</span>
+          <div class="body">
+            <a class="title" href="https://news.google.com/rss/articles/CBMiiAFBVV95cUxPS1VVc25BdUFLd3pJaUtXejhDXzMycTdBMGM0T2VLTmhnRUlWa3FsWG1KNnFWZ1lhTVMxNHJQcmtSYTQ3RFpYS1BXbGludzd3dklnWU9XMnE1WFNGckJ6LXpRWU1paExTZE9HT2p1WHh1RXNVQmlmY25vbUdBbTU4Sm9VX1dqellD?oc=5" target="_blank" rel="noopener noreferrer">房東在租約上禁止房客遷戶籍無法律效力，房客設籍須有居住事實。</a>
+            
+            <p class="note">房客權益獲法律保護，房東應了解租賃法規避免爭議。</p>
+          </div>
+        </li></ul>
+      </section>
+      <section class="sec">
+        <h2><span aria-hidden="true">🌏</span> 世界大事</h2>
+        <ul class="items">
+        <li class="item" id="world-1">
+          <span class="num">1</span>
+          <div class="body">
+            <a class="title" href="https://www.aljazeera.com/news/2026/11/28/russia-and-ukraine-strike-energy-infrastructure-as-attacks-kill-10?traffic_source=rss" target="_blank" rel="noopener noreferrer">俄烏兩國在第五次侵略週年之際加升能源攻擊力度，雙方採取混合型戰術對互相的能源設施進行轟炸。</a>
+            <p class="detail">俄烏兩國在第五次侵略週年之際加升能源攻擊力度，雙方採取混合型戰術對互相的能源設施進行轟炸。此舉直接衝擊全球能源供應預期，推升油氣價格，間接影響台灣進口成本與製造業營運。</p>
+            <p class="note">全球能源價格波動加劇，影響台灣進口成本與製造業營運。</p>
+          </div>
+        </li></ul>
+      </section>
+      <section class="sec">
+        <h2><span aria-hidden="true">📈</span> 股市</h2>
+        <ul class="items">
+        <li class="item" id="market-1">
+          <span class="num">1</span>
+          <div class="body">
+            <a class="title" href="https://news.google.com/rss/articles/CBMiqAZBVV95cUxPeU5EeTc5TWtUbENsOUFjVWJGb3BFTWtoeVNzZXBIejZiNkV2b0tRUDh5RjFlTmhveHhpU3lIaGhSbllHc1VhdFg0RVlONElvZ0VUWU5mYmdtUkVISHByNjZsaXZnUGhDaEEtVExQdV83WXhiODFvblZ3dUNSTjc3MGJqSjhCWjBBUXVPTzJ3aThxcGRYN2pXY0NyajB6ZGc1cV9FSVROWnR6dVRUa05rbGo3OVFCTVVGVF9LVkI5bDE0UWhDQk1yMkRZb1FfYXplQzR6aGtjM1FpVmxwRzZ5RGdWRTIzcmhkeFhfVXdBNnZ2VWdFbUJMZ1dVMXNNMFl2Tmtod2VEU3lGajhscDljLXhWQjMzeFhxYUJxV2JHX0F1WkdQZDMyQkNOakxZMklDSXdZSllaUHZVRThiaXd3UUtHbEpCWUZFazRXUWJ5SlJEQ29ZZWowa1dfc3BUa3ZOYkRZS2htbXR4V3cyUEFubUhibEp6U1BCTkFUVl9wbEpRSWdlaDA3bGNpTzBFekthMmQtRExoYkU5M3Zmc0VyREU2c1NnWTdCNEFXR1pxN192Vi1WT3lzMkVSUmJwSm10VVV4VElRQ3BORmptcVhVNW9vcGVEanU3QlFfb3l4TzRoWDNMV001cWRYU0Q3ODNrSUFELVNOQTVOZGJBZGRncG9KbHlfMGFhYVctSThTcm9nTUZ3am9mRGFpYnpoaFZVTWNaWU1MNFpLakxlS0pLdktFRDBDaGlGX2loVHRBNVV3c1RJa1pfQnYzdHBET3ZPVXVSTU1SbWhMNkJ6TnMzenVJbDhfQUZlbUc4ckE2ek16ekg2ZC1HRTZyR25fb0ctMElSR2hwbXVEUHJlcURlem9pTWxwTl9lUWpuSUhBNzFyaEhRX1ZNY0sycW5makpKa0E2ZzAxcEtXN0d6N3JvemxJTl9vLWtpdEhydnVJdWxRSFMzeGJaWXdURnAtZW5mNUEwYnpBWnpBcmNBWVdCN3gzOVhZTFZWRzB2Yk5hR0xaVFRxLTNUbHR5U2h4VlFUaEJEcTVTdjVnUThlRmFfWk5HdWI0MU5s?oc=5" target="_blank" rel="noopener noreferrer">聯準會 12 月升息機率逾 99%，台積電除息倒數，中油油價連 11 周凍漲；台達電、廣達 12 月 9 日同日法說。</a>
+            
+            <p class="note">美聯準升息預期推升台灣借貸成本，油價凍漲反映國際油市疲弱。</p>
+          </div>
+        </li>
+        <li class="item" id="market-2">
+          <span class="num">2</span>
+          <div class="body">
+            <a class="title" href="https://news.google.com/rss/articles/CBMiakFVX3lxTFBkYVlXTS12M3BNMk9ta1RsdE90aEtUMXB5SXFCMkNFZVlmaUs2QXgwMW1TUkRqeUlISTRJWUkzOXJQaE9DOExlUTNmZVRrbVRQTmJZYUdWR1ZhbjhZU3BjYVdVTjNGbTZxQ3c?oc=5" target="_blank" rel="noopener noreferrer">台股一周內人均資產縮水逾 64 萬，連破歷史最大周跌點與最大單日漲點紀錄。</a>
+            
+            <p class="note">市場極端波動反映投資人情緒不穩，風險管理成當下首要課題。</p>
+          </div>
+        </li>
+        <li class="item" id="market-3">
+          <span class="num">3</span>
+          <div class="body">
+            <a class="title" href="https://news.google.com/rss/articles/CBMijwNBVV95cUxPUHBSeU1LQlI0TmJmOVpzSkNfeUprNnZnZlJBT21pZXd2alZ6ZWs2MFREdi03Sk9zZk1DaGNYd2NwNUpBZHdvV1VxVHg4RTctQmJPS3dwdDRUU3NyQkpvSWtiUklPdmRsLUcwOHVmTDEzRHFRNkNzV2tCblh3SFFvanF4V2xuTVp1bFdsaUV6X01zdlBJV3hJUjlEUTd1N3lvb1JsMGhLdkpmNlEtTU8tdkVoQjRBQ0NtMkQtc2dMTGlGYXpnWGtIZTEySlgyMUFuc2MxVnlfRVZSbkFwLXMxdmpMQy1PSGpDaDY1Z296ZXZrTjBHUGh0eThmeUpkMV9SdjBzTUlwN2tMZktvRDJLRVFUelUxNXFUU3VETDNCYjdKclpqZmlsaDZJZ0RQMDhQSGdydmR0ZjhORDlnLVZ3OHVuOF81OVFjbVZTTV8xQWM1YUhYeUtlUmRTR1p6Yk05UlFRSFVIbU9hZW9oSnZZSlo3UF9QaGU2VnlDbEpmZjNBclJtV3I5VHpjbmRQNjQ?oc=5" target="_blank" rel="noopener noreferrer">儘管油價暴漲近 6 成，航空雙雄仍能大賺近 300 億，說明定價能力與成本控制效果顯著。</a>
+            
+            <p class="note">油價高漲未必衝擊獲利，反映產業結構變化與市場需求支撐。</p>
+          </div>
+        </li></ul>
+      </section>
+    <div class="view"><h2>房市觀點</h2><p>青埔/機捷沿線仍是核心置產區，10 年漲幅 138% 說明交通便利性是長期價值驅動。大江購物中心 1+2 期明年開業，補足生活機能缺口，周邊房市進入下一波補漲階段。租金補貼政策調整，租賃市場需求有望回溫。</p></div>
+  </main>
+  <div class="share">
+    <div class="fs" role="group" aria-label="字體大小">
+      <span class="lbl">字體</span>
+      <button type="button" data-fs="16">小</button>
+      <button type="button" data-fs="19">中</button>
+      <button type="button" data-fs="22">大</button>
+    </div>
+    <button class="primary" id="shareBtn">分享這則簡報</button>
+    <button id="copyBtn">複製連結</button>
+  </div>
+  <footer>
+    本頁由 AI 自動彙整公開新聞來源，僅供參考，不構成任何投資或交易建議。<br>
+    新聞著作權屬各原始媒體，標題連結可前往原文。<br>
+    青埔領航不動產　·　<a href="./">看其他日期</a>
+  </footer>
+</div>
+<script>
+(function () {
+  var url = location.href;
+  var title = document.title;
+
+  // 字級切換：19px（中）是預設，選擇存 localStorage，下次打開沿用
+  var btns = [].slice.call(document.querySelectorAll('.fs button'));
+  function applyFs(px, save) {
+    document.documentElement.style.fontSize = px + 'px';
+    btns.forEach(function (b) {
+      b.setAttribute('aria-pressed', String(+b.dataset.fs === px));
+    });
+    if (save) { try { localStorage.setItem('qp-fs', String(px)); } catch (e) {} }
+  }
+  var saved = 19;
+  try {
+    var v = parseFloat(localStorage.getItem('qp-fs'));
+    if (v >= 14 && v <= 24) saved = v;
+  } catch (e) {}
+  applyFs(saved, false);
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () { applyFs(+b.dataset.fs, true); });
+  });
+
+  document.getElementById('shareBtn').addEventListener('click', function () {
+    if (navigator.share) {
+      navigator.share({ title: title, text: title, url: url }).catch(function () {});
+    } else {
+      window.open('https://social-plugins.line.me/lineit/share?url=' + encodeURIComponent(url), '_blank');
+    }
+  });
+  document.getElementById('copyBtn').addEventListener('click', function () {
+    var btn = this;
+    navigator.clipboard.writeText(url).then(function () {
+      var old = btn.textContent;
+      btn.textContent = '已複製 ✓';
+      setTimeout(function () { btn.textContent = old; }, 1800);
+    });
+  });
+})();
+</script>
+</body>
+</html>
